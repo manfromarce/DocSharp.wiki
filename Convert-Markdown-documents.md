@@ -31,7 +31,7 @@ var converter = new MarkdownConverter()
 converter.ToDocx(markdown, "output.docx");
 ```
 
-Note: Base64 images are not supported.  
+Please note that WEBP, AVIF and JPEG-XL images are not supported in DOCX and will be ignored. Supported images include JPEG, GIF, PNG, BMP, SVG, as well as other formats typically not used by Markdown or browsers. Base64 images are also not supported by the converter.
 
 ### Get a WordprocessingDocument object
 
