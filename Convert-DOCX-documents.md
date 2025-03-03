@@ -43,8 +43,10 @@ For example, to save images in the same folder of the Markdown document:
 
 ```cs
 ImagesOutputFolder = Path.GetDirectoryName(inputFilePath),
-ImagesBaseUriOverride = "", // will produce just the image file name, same as "./"
+ImagesBaseUriOverride = "", // will produce just the image file name, same effect as "./"
 ```
+
+Please note that only JPEG, GIF, PNG and SVG images are fully supported by browsers. Word documents may contain other image types such as BMP, TIFF, WMF, EMF and JPEG2000; DocSharp will not perform any automatic image conversion.
 
 ### DOCX to Markdown string
 
