@@ -57,6 +57,17 @@ var converter = new DocxToMarkdownConverter();
 string markdown = converter.ConvertToString(inputFile);
 ```
 
+## DOCX to plain text
+
+To extract plain unformatted text from DOCX documents you can refer to the following code:   
+
+```cs
+var converter = new DocxToTxtConverter();
+converter.Convert(inputFilePath, "output.txt"); // file paths or streams; inputFile may also be a WordprocessingDocument object
+```
+
+Text will be extracted from most elements, including paragraphs, hyperlinks, text boxes and tables.  
+
 ## Open XML SDK extension methods
 
 The SaveTo extension method can be used to save a WordprocessingDocument object to a separate DOCX, RTF or Markdown document:
