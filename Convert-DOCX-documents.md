@@ -46,8 +46,6 @@ ImagesOutputFolder = Path.GetDirectoryName(inputFilePath),
 ImagesBaseUriOverride = "", // will produce just the image file name, same effect as "./"
 ```
 
-Please note that only JPEG, GIF, PNG and SVG images are fully supported by browsers. Word documents may contain other image types such as BMP, TIFF, WMF, EMF and JPEG2000; DocSharp will not perform any automatic image conversion.
-
 ### DOCX to Markdown string
 
 To produce a Markdown string rather than directly saving to a file path or stream:  
@@ -56,6 +54,14 @@ To produce a Markdown string rather than directly saving to a file path or strea
 var converter = new DocxToMarkdownConverter();
 string markdown = converter.ConvertToString(inputFile);
 ```
+
+### Math blocks
+
+Mathematical formulas in the DOCX document will be converted to LaTex syntax and embedded in a block like the following:
+
+$` x=\dfrac{-b\pm \sqrt{b^{2}-4ac}}{2a} `$
+
+Please note that not all Markdown processors support math blocks, and that formatting and non-mathematical content are not currently supported when producing the LaTex syntax.
 
 ## DOCX to plain text
 
@@ -67,6 +73,22 @@ converter.Convert(inputFilePath, "output.txt"); // file paths or streams; inputF
 ```
 
 Text will be extracted from most elements, including paragraphs, hyperlinks, text boxes and tables.  
+
+### Tables
+
+Table layout is maintained when converting to plain text. For example, if the table has 2 rows and 3 columns the following output will be produced: 
+
+```
++---+---+---+  
+| 1 | 2 | 3 |  
++---+---+---+  
+| 4 | 5 | 6 |  
++---+---+---+
+```
+
+Multi-line paragraphs, lists and merged cells are supported, but nested tables are ignored.  
+
+It is recommended to use a monospaced font (such as Cascadia Code, Consolas or Courier) in the text editor used to view the result (e.g. Notepad or VS Code), so that the characters are aligned correctly. 
 
 ## Open XML SDK extension methods
 
