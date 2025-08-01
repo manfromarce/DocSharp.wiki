@@ -23,7 +23,7 @@ converter.DefaultSettings.LineSpacing = 1; // In lines (default is 1.15)
 To produce an RTF string rather than directly saving to a file path or stream:  
 
 ```cs
-var converter = new DocxToMarkdownConverter();
+var converter = new DocxToRtfConverter();
 string rtf = converter.ConvertToString(inputFile);
 ```
 
@@ -38,12 +38,16 @@ var converter = new DocxToMarkdownConverter();
 converter.Convert(inputFile, outputFile); // file paths or streams; inputFile may also be a WordprocessingDocument object
 ```
 
-Since many Markdown processors (e.g. GitHub) don't support base64 images, to enable images conversion you need to set the `ImagesOutputFolder` and `ImagesBaseUriOverride`  properties. The first one specifies where images are actually saved and should be an absolute directory path, the second one is the first part of an offline or online URI which will be combined with the image file name and written in the Markdown file.  
+Since many Markdown processors (e.g. GitHub) don't support base64 images, to enable images conversion you need to set the `ImagesOutputFolder` and `ImagesBaseUriOverride` properties. The first one specifies where images are actually saved and should be an absolute directory path, the second one is the first part of an offline or online URI which will be combined with the image file name and written in the Markdown file.  
 For example, to save images in the same folder of the Markdown document:
 
 ```cs
-ImagesOutputFolder = Path.GetDirectoryName(inputFilePath),
-ImagesBaseUriOverride = "", // will produce just the image file name, same effect as "./"
+var converter = new DocxToMarkdownConverter()
+{
+    ImagesOutputFolder = Path.GetDirectoryName(inputFilePath),
+    ImagesBaseUriOverride = "", // will produce just the image file name, same effect as "./"
+};
+converter.Convert(inputFile, outputFile);
 ```
 
 ### DOCX to Markdown string
@@ -62,6 +66,20 @@ Mathematical formulas in the DOCX document will be converted to LaTex syntax and
 $` x=\dfrac{-b\pm \sqrt{b^{2}-4ac}}{2a} `$
 
 Please note that not all Markdown processors support math blocks, and that formatting and non-mathematical content are not currently supported when producing the LaTex syntax.
+
+## DOCX to HTML
+
+1. Install the [DocSharp.Docx](https://www.nuget.org/packages/DocSharp.Docx) package from NuGet
+
+2. Use the following code:  
+
+```cs
+var converter = new DocxToHtmlConverter();
+converter.Convert(inputFile, outputFile); // file paths or streams; inputFile may also be a WordprocessingDocument object
+```
+
+The DOCX to HTML converter will preserve images as inline base64 by default.  
+Alternatively, it can create external files for images in the same way as the DOCX to Markdown converter if the `ImagesOutputFolder` and `ImagesBaseUriOverride` properties are specified.
 
 ## DOCX to plain text
 
@@ -89,6 +107,42 @@ Table layout is maintained when converting to plain text. For example, if the ta
 Multi-line paragraphs, lists and merged cells are supported, but nested tables are ignored.  
 
 It is recommended to use a monospaced font (such as Cascadia Code, Consolas or Courier) in the text editor used to view the result (e.g. Notepad or VS Code), so that the characters are aligned correctly. 
+
+## Sub-documents
+
+DOCX documents can contain sub-documents (also called secondary documents) created in the Microsoft Word outline view.  
+Since these documents are specified as relative paths, to preserve their content you need to set the `OriginalFolderPath` to the directory containing the main document (and the application must have read access to other files in the folder), like this:  
+
+```cs
+var converter = new DocxToHtmlConverter() // or DocxToMarkdownConverter, DocxToTxtConverter
+{
+    OriginalFolderPath = Path.GetDirectoryName(inputFileName)
+};
+converter.Convert(inputFileName, outputFileName);
+```
+
+For HTML, Markdown and TXT, the content of sub-documents will be added directly to the main document.  
+RTF on the other hand supports actual sub-documents similarly to DOCX (at least when opened in Microsoft Word or another RTF reader that understands the file table), so the `OutputFolderPath` also needs to be set:  
+
+```cs
+var converter = new DocxToRtfConverter()
+{
+    OriginalFolderPath = Path.GetDirectoryName(inputFilePath), // This will be used to resolve DOCX sub-documents paths
+
+    OutputFolderPath = Path.GetDirectoryName(outputFilePath) // This will be used to save the converted RTF sub-documents 
+                                                             // (it doesn't necessarily have to be the same location as the output document, it can be any folder path).
+};
+converter.Convert(inputFilePath, outputFilePath);
+```
+
+## Header, footer, footnotes, endnotes
+
+For HTML, Markdown and TXT output, since these formats are not paginated the converter behaves as follows:  
+
+- only the first section header and last section footer are preserved
+- both footnotes and endnotes are written at the end of the document
+
+However, `ExportHeaderFooter` and `ExportFootnotesEndnotes` can be set to false to ignore these elements if desired.
 
 ## Open XML SDK extension methods
 
