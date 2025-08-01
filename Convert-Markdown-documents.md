@@ -18,6 +18,8 @@ converter.ToDocx(markdown, "output.docx"); // or output Stream
 Alternatively you can use `FromStream` or `FromMarkdownString` to build a Markdown source.  
 A Markdig `MarkdownDocument` object also implicitly converts to a MarkdownSource.
 
+### Images
+
 `ImagesBaseUri` can be an absolute local folder path or an http(s) URL, allowing to process e.g. images stored on GitHub. The relative URI often found in Markdown documents such as as `./image1.jpg` will be combined with the base URI.  
 If this property is not set, only images which are already expressed as absolute URIs (such as `C:\image.jpg` or `https://www.example.com/image.jpg`) will be processed.  
 To completely prevent the converter from trying to download online images or access local images, set the `SkipImages` property to true:  
@@ -45,6 +47,12 @@ converter.ToDocx(markdown, "output.docx");
 
 This will use the [ImageSharp library](https://github.com/SixLabors/ImageSharp) to convert WebP images; at this time ImageSharp does not support AVIF and JXL.   
 Please note that while the DocSharp.SystemDrawing package exists for other converters, it is not useful in this case as System.Drawing.Common does not support these formats unless specific codecs are installed on the system.
+
+### Links
+
+The `LinksBaseUri` works similarly to `ImagesBaseUri` and will make relative links absolute by combining them with the base URL/folder path, if desired.    
+It is not mandatory, if `LinksBaseUri` is not set the links will be kept as relative - this means that the output Word document should be in the same location as the Markdown document, otherwise relative links won't work.  
+In any case, this property does not affect absolute links that will work anyway.
 
 ### Get a WordprocessingDocument object
 
