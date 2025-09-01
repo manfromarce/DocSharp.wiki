@@ -129,7 +129,8 @@ Therefore to override styles you need to:
     * Bulleted list item: "MDListBulletItem"
     * Hyperlink: "MDHyperlink"
     * Title: "Title"
-    * Headings: "MDHeading1", "MDHeading2", "MDHeading3", "MDHeading4", "MDHeading5", "MDHeading6"    
+    * Headings: "MDHeading1", "MDHeading2", "MDHeading3", "MDHeading4", "MDHeading5", "MDHeading6"
+    * Table: "MDTable"
 
 2. Append the converted Markdown to the document as described above:  
 
