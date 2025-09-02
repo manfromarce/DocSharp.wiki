@@ -116,20 +116,19 @@ Default styles required for Markdown to DOCX conversion are automatically added 
 
 Therefore to override styles you need to:  
 
-1. Use the Open XML SDK or a word processor (such as Microsoft Word or LibreOffice) to create or load a document and add one or more of the following styles:  
-    * Unknown formatting: "MDNormal"
-    * Paragraph: "MDParagraphTextBody"
-    * Code block: "MDPreformattedText"
-    * Inline code: "CodeInline"
-    * Quote: "MDQuotations"
-    * Horizontal line: "MDHorizontalLine"
-    * Ordered list: "MDListNumber"
-    * Ordered list item: "MDListNumberItem"
-    * Bulleted list: "MDListBullet"
-    * Bulleted list item: "MDListBulletItem"
-    * Hyperlink: "MDHyperlink"
-    * Title: "Title"
+1. Use the Open XML SDK or a word processor (such as Microsoft Word or LibreOffice) to create or load a document and add one or more of the following styles:
+
+    * Paragraph: "MDParagraph"
     * Headings: "MDHeading1", "MDHeading2", "MDHeading3", "MDHeading4", "MDHeading5", "MDHeading6"
+    * Code block: "MDCodeBlock"
+    * Inline code: "MDCodeInline"
+    * Quote: "MDQuote"
+    * Horizontal line: "MDHorizontalLine"
+    * Bulleted list item: "MDBulletedListItem"
+    * Ordered list item: "MDOrderedListItem"
+    * Definition list term: "MDDefinitionTerm"
+    * Definition list item: "MDDefinitionItem"
+    * Hyperlink: "MDHyperlink"
     * Table: "MDTable"
 
 2. Append the converted Markdown to the document as described above:  
