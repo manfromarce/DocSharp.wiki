@@ -1,19 +1,26 @@
 Some image formats are not supported depending on the output document, e.g. 
-- WEBP, AVIF in DOCX
-- SVG, GIF, TIFF in RTF
-- TIFF, WMF, EMF when viewing Markdown in a web browser.
+- WEBP, AVIF, JXL in DOCX
+- SVG, GIF, TIFF, JPEG2000 in RTF
+- TIFF, WMF, EMF, JPEG2000 in HTML, or when viewing Markdown in a web browser.
 
 These images can be automatically converted to PNG if you install and configure an extra NuGet package (DocSharp.ImageSharp or DocSharp.SystemDrawing). Alternatively, you can create a custom implementation of IImageConverter.
 
 Difference between built-in image converters:
 - DocSharp.ImageSharp:
-  - Uses [ImageSharp](https://github.com/SixLabors/ImageSharp) and [VectSharp](https://github.com/arklumpus/VectSharp)
+  - Depends on [ImageSharp](https://github.com/SixLabors/ImageSharp), [VectSharp](https://github.com/arklumpus/VectSharp), [CoreJ2K](https://github.com/cinderblocks/CoreJ2K)
   - Cross-platform and fully managed (no native dependencies)
-  - Supports JPEG, GIF, PNG, TIFF, BMP, WEBP, SVG (possibly ICO and other formats in a future ImageSharp release); metafiles are not supported
+  - Supports JPEG, GIF, PNG, TIFF, BMP, WEBP via ImageSharp (possibly ICO and other formats in a future ImageSharp release)
+  - Supports SVG via VectSharp
+  - Supports JPEG2000 via CoreJ2k
+  - Metafiles, AVIF and JXL are not supported
+  - Supported on .NET only (no .NET Framework)
 - DocSharp.SystemDrawing
-  - Uses System.Drawing.Common and [SVG.NET](https://github.com/svg-net/SVG)
-  - Supported on Windows only (.NET Framework or net8.0-windows / net9.0-windows)
-  - Supports JPEG, GIF, PNG, TIFF, BMP, WMF, EMF, SVG
+  - Depends on System.Drawing.Common, [SVG.NET](https://github.com/svg-net/SVG), [CoreJ2K](https://github.com/cinderblocks/CoreJ2K)
+  - Supported on Windows only (.NET Framework or net8.0-windows / net9.0-windows / net10.0-windows)
+  - Supports JPEG, GIF, PNG, TIFF, BMP, WMF, EMF via System.Drawing
+  - Supports SVG via VectSharp
+  - Supports JPEG2000 via CoreJ2k
+  - WEBP, AVIF and JXL are not supported
 
 How to use:
 1. Install the DocSharp.ImageSharp or DocSharp.SystemDrawing package
