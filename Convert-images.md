@@ -1,6 +1,6 @@
 Some image formats are not supported depending on the output document, e.g. 
 - WEBP, AVIF, JXL in DOCX
-- SVG, GIF, TIFF, JPEG2000 in RTF
+- SVG, GIF, TIFF, JPEG2000, ICO in RTF
 - TIFF, WMF, EMF, JPEG2000 in HTML, or when viewing Markdown in a web browser.
 
 These images can be automatically converted to PNG if you install and configure an extra NuGet package (DocSharp.ImageSharp or DocSharp.SystemDrawing). Alternatively, you can create a custom implementation of IImageConverter.
@@ -17,10 +17,14 @@ Difference between built-in image converters:
 - DocSharp.SystemDrawing
   - Depends on System.Drawing.Common, [SVG.NET](https://github.com/svg-net/SVG), [CoreJ2K](https://github.com/cinderblocks/CoreJ2K)
   - Supported on Windows only (.NET Framework or net8.0-windows / net9.0-windows / net10.0-windows)
-  - Supports JPEG, GIF, PNG, TIFF, BMP, WMF, EMF via System.Drawing
+  - Supports JPEG, GIF, PNG, TIFF, BMP, WMF, EMF, ICO via System.Drawing
   - Supports SVG via VectSharp
   - Supports JPEG2000 via CoreJ2k
   - WEBP, AVIF and JXL are not supported
+- DocSharp.MagickNET
+  - Depends on [Magick.NET-Q8-AnyCPU](https://github.com/dlemstra/Magick.NET)
+  - Supports all relevant formats
+  - Cross-platform and supported on both .NET and .NET Framework, but Magick.NET bundles many native libraries and is a heavy dependency.
 
 How to use:
 1. Install the DocSharp.ImageSharp or DocSharp.SystemDrawing package
