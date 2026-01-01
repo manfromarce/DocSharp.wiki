@@ -1,9 +1,11 @@
 Some image formats are not supported depending on the output document, e.g. 
-- WEBP, AVIF, JXL in DOCX
-- SVG, GIF, TIFF, JPEG2000, ICO in RTF
-- TIFF, WMF, EMF, JPEG2000 in HTML, or when viewing Markdown in a web browser.
+- WEBP, AVIF, JXL, PICT in DOCX
+- SVG, GIF, TIFF, JPEG2000, ICO, PCX in RTF
+- TIFF, WMF, EMF, JPEG2000, PCX, PICT in HTML, or when viewing Markdown in a web browser. 
 
-These images can be automatically converted to PNG if you install and configure an extra NuGet package (DocSharp.ImageSharp or DocSharp.SystemDrawing). Alternatively, you can create a custom implementation of IImageConverter.
+However, JPEG2000/PCX in DOCX documents and PICT in RTF documents are very rare.  
+
+Some of these images can be automatically converted to PNG if you install and configure an extra NuGet package (DocSharp.ImageSharp or DocSharp.SystemDrawing). Alternatively, you can create a custom implementation of IImageConverter.
 
 Difference between built-in image converters:
 - DocSharp.ImageSharp:
