@@ -10,24 +10,24 @@ Some of these images can be automatically converted to PNG if you install and co
 Difference between built-in image converters:
 - DocSharp.ImageSharp:
   - Depends on [ImageSharp](https://github.com/SixLabors/ImageSharp), [VectSharp](https://github.com/arklumpus/VectSharp), [CoreJ2K](https://github.com/cinderblocks/CoreJ2K)
-  - Cross-platform and fully managed (no native dependencies)
-  - Supports JPEG, GIF, PNG, TIFF, BMP, WEBP via ImageSharp (possibly ICO and other formats in a future ImageSharp release)
+  - Cross-platform and fully managed C# code (no native dependencies). Maximum portability, but might be slightly slower than native libraries.
+  - Supports JPEG, GIF, PNG, TIFF, BMP, WEBP via ImageSharp (possibly other formats in a future ImageSharp release, ICO is implemented in v4 that is not published yet, AVIF is being worked on)
   - Supports SVG via VectSharp
   - Supports JPEG2000 via CoreJ2k
-  - Metafiles, AVIF and JXL are not supported
+  - Metafiles (WMF/EMF), AVIF, JXL are currently not supported
   - Supported on .NET only (no .NET Framework)
 - DocSharp.SystemDrawing
   - Depends on System.Drawing.Common, [SVG.NET](https://github.com/svg-net/SVG), [CoreJ2K](https://github.com/cinderblocks/CoreJ2K)
-  - Supported on Windows only (.NET Framework or net8.0-windows / net9.0-windows / net10.0-windows)
+  - Supported on Windows only (.NET Framework or net8.0-windows / net9.0-windows / net10.0-windows), as System.Drawing.Common uses GDI+ and is not supported on non-Windows platforms since .NET 6.
   - Supports JPEG, GIF, PNG, TIFF, BMP, WMF, EMF, ICO via System.Drawing
-  - Supports SVG via VectSharp
+  - Supports SVG via SVG.NET
   - Supports JPEG2000 via CoreJ2k
-  - WEBP, AVIF and JXL are not supported
+  - AVIF and JXL are not supported; WEBP should work starting from Windows 10 1809 according to the documentation.
 - DocSharp.MagickNET
   - Depends on [Magick.NET-Q8-AnyCPU](https://github.com/dlemstra/Magick.NET)
   - Supports all relevant formats
   - Cross-platform for Windows/MacOS/Linux and supports both .NET and .NET Framework
-  - Bundles many native libraries and may not work on non-desktop platforms (Android/iOS/WASM)
+  - Bundles many native libraries and may not work on non-desktop platforms (Android/iOS/WASM). Few image types are only supported on specific platforms, for example WMF/EMF on Windows, while most (including WEBP, AVIF, HEIF, JXL) are cross-platform.
   - Much heavier dependency than System.Drawing.Common/ImageSharp
 
 How to use:
