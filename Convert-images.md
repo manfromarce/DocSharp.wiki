@@ -26,7 +26,9 @@ Difference between built-in image converters:
 - DocSharp.MagickNET
   - Depends on [Magick.NET-Q8-AnyCPU](https://github.com/dlemstra/Magick.NET)
   - Supports all relevant formats
-  - Cross-platform and supported on both .NET and .NET Framework, but Magick.NET bundles many native libraries and is a heavy dependency.
+  - Cross-platform for Windows/MacOS/Linux and supports both .NET and .NET Framework
+  - Bundles many native libraries and may not work on non-desktop platforms (Android/iOS/WASM)
+  - Much heavier dependency than System.Drawing.Common/ImageSharp
 
 How to use:
 1. Install the DocSharp.ImageSharp or DocSharp.SystemDrawing package
