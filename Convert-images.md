@@ -31,14 +31,14 @@ Difference between built-in image converters:
   - Much heavier dependency than System.Drawing.Common/ImageSharp
 
 How to use:
-1. Install the DocSharp.ImageSharp or DocSharp.SystemDrawing package
-2. Set the `ImageConverter` property on the desired converter: 
+1. Install the DocSharp.ImageSharp, DocSharp.SystemDrawing or DocSharp.MagickNET package
+2. Set the `ImageConverter` property on the desired converter, for example:  
  
 ```
 var converter = new DocxToMarkdownConverter()
 {
      // ...
-     ImageConverter = new ImageSharpConverter() // or new SystemDrawingConverter()
+     ImageConverter = new SystemDrawingConverter()
 };
 ```
 
@@ -46,7 +46,7 @@ var converter = new DocxToMarkdownConverter()
 var converter = new DocxToRtfConverter()
 {
      // ...
-     ImageConverter = new ImageSharpConverter() // or new SystemDrawingConverter()
+     ImageConverter = new ImageSharpConverter()
 };
 ```
 
@@ -54,7 +54,7 @@ var converter = new DocxToRtfConverter()
 var converter = new MarkdownConverter()
 {
      // ...
-     ImageConverter = new ImageSharpConverter() // or new SystemDrawingConverter()
+     ImageConverter = new MagickConverter()
 };
 ```
 
