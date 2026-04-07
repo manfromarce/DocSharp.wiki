@@ -165,7 +165,7 @@ converter.ToRtf(markdown, "output.rtf"); // or output Stream
 
 MarkdownSource, ImagesBaseUri, ImageConverter and SkipImages work in the same way explained above for DOCX, except that GIF images are also not supported in RTF and need conversion using ImageSharp or System.Drawing (ImageSharp is recommended as it also supports WebP and is cross-platform).
 
-## Convert to RTF string
+### Convert to RTF string
 
 To get the RTF string directly use the ToRtfString() function instead of ToRtf():
 
@@ -173,7 +173,7 @@ To get the RTF string directly use the ToRtfString() function instead of ToRtf()
 string rtf = converter.ToRtfString(markdown);
 ```
 
-## Customize Markdown to RTF conversion
+### Customize Markdown to RTF conversion
 
 You can pass an additional MarkdownToRtfSettings object to the ToRtf (or ToRtfString) method:
 
