@@ -183,7 +183,7 @@ However, `ExportHeaderFooter` and `ExportFootnotesEndnotes` can be set to false 
 
 ## Open XML SDK extension methods
 
-The SaveTo extension method can be used to save a WordprocessingDocument object to a separate DOCX, RTF or Markdown document:
+The SaveTo extension method can be used to save a WordprocessingDocument object to a separate DOCX, RTF, HTML, Markdown or plain text document:
 
 ```cs
 using (WordprocessingDocument document = WordprocessingDocument.Create("document.docx", WordprocessingDocumentType.Document))
@@ -196,4 +196,10 @@ using (WordprocessingDocument document = WordprocessingDocument.Create("document
      run.AppendChild(new Text("Add some text here."));
      document.SaveTo("document.rtf", SaveFormat.Rtf);
 }
+```
+
+Alternatively, you can specify any option supported by underlying converters like this: 
+
+```cs
+document.SaveTo("document.rtf", new RtfSaveOptions() { ImageConverter = new ImageSharpConverter() });
 ```
