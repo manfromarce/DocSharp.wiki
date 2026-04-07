@@ -2,7 +2,7 @@
 
 ### Convert DOC to DOCX
 
-1. Install the [DocSharp.Binary.Doc](DocSharp.Binary.Doc) package from NuGet 
+1. Install the [DocSharp.Binary.Doc](https://www.nuget.org/packages/DocSharp.Binary.Doc) package from NuGet 
 
 2. Use the following code:
 
@@ -22,9 +22,11 @@ using (var reader = new StructuredStorageReader(inputFile))
 }
 ```
 
+Input and output can be file paths or streams. 
+
 ### Convert XLS to XLSX
 
-1. Install the [DocSharp.Binary.Xls](DocSharp.Binary.Xls) package from NuGet 
+1. Install the [DocSharp.Binary.Xls](https://www.nuget.org/packages/DocSharp.Binary.Xls) package from NuGet 
 
 2. Use the following code:
 
@@ -46,7 +48,7 @@ using (var reader = new StructuredStorageReader(inputFile))
 
 ### Convert PPT to PPTX
 
-1. Install the [DocSharp.Binary.Ppt](DocSharp.Binary.Ppt) package from NuGet 
+1. Install the [DocSharp.Binary.Ppt](https://www.nuget.org/packages/DocSharp.Binary.Ppt) package from NuGet 
 
 2. Use the following code:
 
