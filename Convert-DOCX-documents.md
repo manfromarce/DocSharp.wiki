@@ -67,6 +67,16 @@ $` x=\dfrac{-b\pm \sqrt{b^{2}-4ac}}{2a} `$
 
 Please note that not all Markdown processors support math blocks, and that formatting and non-mathematical content are not currently supported when producing the LaTex syntax.
 
+### Treat specific font families as code (DOCX ➡️ Markdown)
+
+If certain font families should be rendered as inline code / preformatted (for example when code blocks use a custom monospaced font), configure `CodeFontFamilies` with the font family names:
+
+```cs
+var converter = new DocxToMarkdownConverter();
+converter.CodeFontFamilies = new[] { "Fira Code", "Source Code Pro" };
+string markdown = converter.ConvertToString(inputFile);
+```
+
 ## DOCX to HTML
 
 1. Install the [DocSharp.Docx](https://www.nuget.org/packages/DocSharp.Docx) package from NuGet
@@ -80,6 +90,33 @@ converter.Convert(inputFile, outputFile); // file paths or streams; inputFile ma
 
 The DOCX to HTML converter will preserve images as inline base64 by default.  
 Alternatively, it can create external files for images in the same way as the DOCX to Markdown converter if the `ImagesOutputFolder` and `ImagesBaseUriOverride` properties are specified.
+
+### Custom heading style names (DOCX ➡️ Markdown / HTML)
+
+By default the converter recognizes the usual Word heading styles (Heading 1..6). To map additional or custom styles as headings, set `StyleNamingResolver` to a custom resolver before converting. Example:
+
+```cs
+var converter = new DocxToMarkdownConverter();
+converter.StyleNamingResolver = new CustomStyleResolver();
+converter.Convert(inputFile, outputFile);
+```
+
+Example of custom `StyleNamingResolver` definition: 
+
+```cs
+// Example - treat headings without number as Heading1
+public class CustomStyleNamingResolver : DefaultStyleNamingResolver
+{
+    public override bool IsHeader1Style(string styleId)
+    {
+        return styleId.Trim().Equals("Heading", StringComparison.OrdinalIgnoreCase) || 
+               styleId.Trim().Equals("Header", StringComparison.OrdinalIgnoreCase) || 
+               base.IsHeader1Style(styleId);
+    }
+}
+```
+
+See the [DefaultStyleNamingResolver class code](https://github.com/manfromarce/DocSharp/blob/main/src/DocSharp.Docx/Helpers/DefaultStyleNamingResolver.cs) for a complete list of functions that can be overriden.
 
 ## DOCX to plain text
 

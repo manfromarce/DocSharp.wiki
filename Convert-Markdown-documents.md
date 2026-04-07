@@ -215,3 +215,38 @@ The MarkdownToRtfSettings class contains the following properties which can be c
 - ParagraphSpaceAfter (in points; default is 8)
 - LineSpacing (in lines, default is 1.15)
 - LinkColor (default: blue)
+
+## Configure page size and margins
+
+The Markdown converter supports configuring page size and margins when converting to both DOCX or RTF. 
+To do this, set the `PageSize` and/or `PageMargins` properties. Examples: 
+
+Built-in configurations: 
+
+```cs
+using DocSharp.Primitives;
+
+var markdown = MarkdownSource.FromFile("markdown.md");
+var converter = new MarkdownConverter()
+{
+    PageSize = PageSize.A4_Landscape,
+    PageMargins = PageMargin.Narrow,
+};
+
+converter.ToDocx(markdown, "output.docx", settings); // or ToRtf
+```
+
+Custom values: 
+
+```cs
+using DocSharp.Primitives;
+
+var markdown = MarkdownSource.FromFile("markdown.md");
+var converter = new MarkdownConverter()
+{
+    PageSize = PageSize.FromMillimeters(210, 297),
+    PageMargins = PageMargins.FromInches(1, 1, 1, 1),
+};
+
+converter.ToDocx(markdown, "output.docx", settings); // or ToRtf
+```
