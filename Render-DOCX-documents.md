@@ -1,6 +1,6 @@
 ## Render DOCX to PDF / images / XPS / SVG
 
-DocSharp provides a renderer that uses QuestPDF in the `DocSharp.Renderer` package. The renderer exposes a few options:
+DocSharp provides a renderer that uses QuestPDF in the [DocSharp.Renderer](https://www.nuget.org/packages/DocSharp.Renderer) package. The renderer has various methods depending on the output format, and exposes the following options:
 
 - `ImageConverter`: works as in other converters and allows preserving unsupported image formats
 - `PdfSettings`: a `QuestPDF.Infrastructure.DocumentSettings` object (see QuestPDF docs for available settings)
