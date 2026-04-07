@@ -1,3 +1,5 @@
+## Overview of graphics libraries
+
 Some image formats are not supported depending on the output document, e.g. 
 - WEBP, AVIF, JXL, PICT in DOCX
 - SVG, GIF, TIFF, JPEG2000, ICO, PCX in RTF
@@ -5,7 +7,7 @@ Some image formats are not supported depending on the output document, e.g.
 
 However, JPEG2000/PCX in DOCX documents and PICT in RTF documents are very rare.  
 
-Some of these images can be automatically converted to PNG if you install and configure an extra NuGet package (DocSharp.ImageSharp, DocSharp.SystemDrawing, DocSharp.MagickNET or DocSharp.SkiaSharp). Alternatively, you can create a custom implementation of IImageConverter.
+Many of these images can be automatically converted to PNG if you install and configure an extra NuGet package (DocSharp.ImageSharp, DocSharp.SystemDrawing, DocSharp.MagickNET or DocSharp.SkiaSharp), so that they can be preserved in the output format. Alternatively, you can create a custom implementation of `IImageConverter`.  
 
 Each graphics library has its advantages and drawbacks: 
 - DocSharp.ImageSharp:
@@ -17,7 +19,7 @@ Each graphics library has its advantages and drawbacks:
   - WMF support is achieved via custom code, but it is not as accurate as GDI+
   - EMF, AVIF, JXL are currently not supported
   - Supported on .NET only (no .NET Framework)
-  - Recommended when you want to make sure the code runs exactly the same way on all platforms, and are willing to accept a slightly slower conversion time for images and partial support for metafiles.
+  - Recommended when you want to make sure the code runs exactly the same way on all platforms, do not need .NET Framework support and are willing to accept partial support for metafiles.
 - DocSharp.SystemDrawing
   - Depends on System.Drawing.Common, [SVG.NET](https://github.com/svg-net/SVG), [CoreJ2K](https://github.com/cinderblocks/CoreJ2K)
   - Supported on Windows only (.NET Framework or net8.0-windows / net9.0-windows / net10.0-windows), as System.Drawing.Common uses GDI+ and is not supported on non-Windows platforms since .NET 6.
@@ -31,11 +33,12 @@ Each graphics library has its advantages and drawbacks:
   - Supports all relevant formats
   - Cross-platform for Windows/MacOS/Linux and supports both .NET and .NET Framework
   - Bundles many native libraries and may not work on non-desktop platforms (Android/iOS/WASM). Few image types are only supported on specific platforms, for example WMF/EMF on Windows, while most (including WEBP, AVIF, HEIF, JXL) are cross-platform.
-  - Heavier dependency than System.Drawing.Common/ImageSharp
-  - Recommended when you need support for all file formats, your application/library mainly targets desktop systems and the heavier package size is acceptable
+  - Heavy dependency compared to the others
+  - Recommended when you need support for all file formats (or for very complex SVGs for which managed libraries might fail), your application/library mainly targets desktop systems and the heavier package size is acceptable
 - DocSharp.SkiaSharp
-  - Depends on [SkiaSharp](https://github.com/mono/SkiaSharp)
+  - Depends on [SkiaSharp](https://github.com/mono/SkiaSharp), [CoreJ2K](https://github.com/cinderblocks/CoreJ2K), [BitMiracle.LibTiff.NET](https://github.com/BitMiracle/libtiff.net)
   - Cross-platform and performant native-backed renderer
+  - You need to install additional SkiaSharp.NativeAssets.* packages to make SkiaSharp work on some platforms
   - Supports common raster formats (JPEG, PNG, GIF, BMP, WEBP) and vector rendering via Svg.Skia.
   - Faster compared to ImageSharp, but support for some formats is platform-dependant (may work differently or not at all on some systems)
   - Smaller footprint compared to Magick.NET, but supports less formats
@@ -46,11 +49,12 @@ Each graphics library has its advantages and drawbacks:
   - Recommended when you need a lightweight, fast native renderer on desktop and mobile platforms, and are willing to accept platform differences
 - Of course, the choice will also depend on whether you already have one of these libraries in your project and want to avoid additional dependencies
 
-How to use:
-1. Install the DocSharp.ImageSharp, DocSharp.SystemDrawing, DocSharp.MagickNET or DocSharp.SkiaSharp package
+## How to use
+
+1. Install the [DocSharp.ImageSharp](https://www.nuget.org/packages/DocSharp.ImageSharp), [DocSharp.SystemDrawing](https://www.nuget.org/packages/DocSharp.SystemDrawing), [DocSharp.MagickNET](https://www.nuget.org/packages/DocSharp.MagickNET) or [DocSharp.SkiaSharp](https://www.nuget.org/packages/DocSharp.SkiaSharp) package from NuGet.  
 2. Set the `ImageConverter` property on the desired converter, for example:  
  
-```
+```cs
 var converter = new DocxToMarkdownConverter()
 {
      // ...
@@ -58,7 +62,7 @@ var converter = new DocxToMarkdownConverter()
 };
 ```
 
-```
+```cs
 var converter = new DocxToRtfConverter()
 {
      // ...
@@ -66,7 +70,7 @@ var converter = new DocxToRtfConverter()
 };
 ```
 
-```
+```cs
 var converter = new MarkdownConverter()
 {
      // ...
