@@ -6,14 +6,14 @@
 
 2. Use the following code:
 
-```
+```cs
 using WordprocessingDocument = DocSharp.Binary.OpenXmlLib.WordprocessingML.WordprocessingDocument;
 using DocSharp.Binary.DocFileFormat;
 using DocSharp.Binary.StructuredStorage.Reader;
 // ...
 using (var reader = new StructuredStorageReader(inputFile))
 {
-    var outputType = DocSharp.Binary.OpenXmlLib.OpenXmlDocumentType.Document; // Use Template type for .dot files
+    var outputType = DocSharp.Binary.OpenXmlLib.WordprocessingDocumentType.Document; // Use Template type for .dot files
     var doc = new WordDocument(reader);
     using (var docx = WordprocessingDocument.Create(outputFile, outputType))
     {
@@ -30,14 +30,14 @@ Input and output can be file paths or streams.
 
 2. Use the following code:
 
-```
+```cs
 using SpreadsheetDocument = DocSharp.Binary.OpenXmlLib.SpreadsheetML.SpreadsheetDocument;
 using DocSharp.Binary.Spreadsheet.XlsFileFormat;
 using DocSharp.Binary.StructuredStorage.Reader;
 // ...
 using (var reader = new StructuredStorageReader(inputFile))
 {
-    var outputType = DocSharp.Binary.OpenXmlLib.OpenXmlDocumentType.Document; // Use Template type for .xlt files
+    var outputType = DocSharp.Binary.OpenXmlLib.SpreadsheetDocumentType.Workbook; // Use Template type for .xlt files
     var xls = new XlsDocument(reader);
     using (var xlsx = SpreadsheetDocument.Create(outputFile, outputType))
     {
@@ -52,14 +52,14 @@ using (var reader = new StructuredStorageReader(inputFile))
 
 2. Use the following code:
 
-```
+```cs
 using PresentationDocument = DocSharp.Binary.OpenXmlLib.PresentationML.PresentationDocument;
 using DocSharp.Binary.PptFileFormat;
 using DocSharp.Binary.StructuredStorage.Reader;
 // ...
 using (var reader = new StructuredStorageReader(inputFile))
 {
-    var outputType = DocSharp.Binary.OpenXmlLib.OpenXmlDocumentType.Document; // Use Template type for .pot files
+    var outputType = DocSharp.Binary.OpenXmlLib.PresentationDocumentType.Presentation; // Use Template type for .pot files, and Slideshow for .pps files
     var ppt = new PowerpointDocument(reader);
     using (var pptx = PresentationDocument.Create(outputFile, outputType))
     {
